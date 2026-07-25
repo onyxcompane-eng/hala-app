@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hala Pizza - Loading</title>
+    <style>
+        body { margin: 0; padding: 0; background: #000; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 30px; height: 30px; animation: spin 2s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p style="margin-left: 10px;">کەمێکی تر چاوەڕێ بکە...</p>
+    </div>
+
+    <script>
+        async function loadApp() {
+            const supabaseUrl = "https://zebgnrhaskbljdmlagyo.supabase.co/storage/v1/object/sign/onyx/Hala-pizza-last-update-19-dual%20printer.html?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yZjNlYWM4MS1hZmRmLTRlNWItOWMxNi0xOWUyOTI5NTJmOWIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJvbnl4L0hhbGEtcGl6emEtbGFzdC11cGRhdGUtMTktZHVhbCBwcmludGVyLmh0bWwiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzg0OTczNzkyLCJleHAiOjE4MTY1MDk3OTJ9.iH-WuvCz51nNPSNt4KARmgWqsJT0lxaoh0LHsyXPBt4";
+
+            try {
+                const response = await fetch(supabaseUrl);
+                const htmlCode = await response.text();
+
+                document.open();
+                
+                document.write(htmlCode);
+                
+                document.close();
+            } catch (error) {
+                console.error("هەڵە لە بارکردن:", error);
+                document.getElementById('loading-screen').innerHTML = " کاتی تازەکردنەوەی ساڵانەت هاتووە پەیوەندی بەم ژمارەیەوە بکە (07503353581) .";
+            }
+        }
+
+        loadApp();
+    </script>
+</body>
+</html>
